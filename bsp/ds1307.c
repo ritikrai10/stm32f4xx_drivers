@@ -68,7 +68,6 @@ void ds1307_set_current_time(RTC_time_t *rtc_time)
 
 }
 
-
 void ds1307_set_current_date(RTC_date_t *rtc_date)
 {
 	ds1307_write(binary_to_bcd(rtc_date->date),DS1307_ADDR_DATE);
@@ -80,7 +79,6 @@ void ds1307_set_current_date(RTC_date_t *rtc_date)
 	ds1307_write(binary_to_bcd(rtc_date->day),DS1307_ADDR_DAY);
 
 }
-
 
 void ds1307_get_current_time(RTC_time_t *rtc_time)
 {
@@ -116,16 +114,40 @@ void ds1307_get_current_date(RTC_date_t *rtc_date)
 
 }
 
-
 static void ds1307_i2c_pin_config(void)
 {
+	GPIO_handle_t i2c_sda,i2c_scl;
+
+	memset(&i2c_sda,0,sizeof(i2c_sda));
+	memset(&i2c_scl,0,sizeof(i2c_scl));
+
+	/*
+	 * I2C1_SCL ==> PB6
+	 * I2C1_SDA ==> PB7
+	 */
+
+	i2c_sda.pGPIOx = DS1307_I2C_GPIO_PORT;
+	i2c_sda.GPIO_PinConfig.GPIO_PinAltFunMode = 4;
+	i2c_sda.GPIO_PinConfig.GPIO_PinMode = GPIO_MODE_ALTFN;
+	i2c_sda.GPIO_PinConfig.GPIO_PinNumber = DS1307_I2C_SDA_PIN;
+	i2c_sda.GPIO_PinConfig.GPIO_PinOPType = GPIO_OP_TYPE_OD;
+	i2c_sda.GPIO_PinConfig.GPIO_PinPuPdControl = DS1307_I2C_PUPD;
+	i2c_sda.GPIO_PinConfig.GPIO_PinSpeed = GPIO_SPEED_FAST;
+
+	GPIO_Init(&i2c_sda);
+
+
+	i2c_scl.pGPIOx = DS1307_I2C_GPIO_PORT;
+	i2c_scl.GPIO_PinConfig.GPIO_PinAltFunMode = 4;
+	i2c_scl.GPIO_PinConfig.GPIO_PinMode = GPIO_MODE_ALTFN;
+	i2c_scl.GPIO_PinConfig.GPIO_PinNumber = DS1307_I2C_SCL_PIN;
+	i2c_scl.GPIO_PinConfig.GPIO_PinOPType = GPIO_OP_TYPE_OD;
+	i2c_scl.GPIO_PinConfig.GPIO_PinPuPdControl = DS1307_I2C_PUPD;
+	i2c_scl.GPIO_PinConfig.GPIO_PinSpeed = GPIO_SPEED_FAST;
+
+	GPIO_Init(&i2c_scl);
 
 }
-
-
-
-
-
 
 
 static void ds1307_i2c_config(void)
@@ -144,10 +166,6 @@ static void ds1307_write(uint8_t value,uint8_t reg_addr)
 	tx[1] = value;
 	I2C_MasterSendData(&g_ds1307I2cHandle, tx, 2, DS1307_I2C_ADDRESS, 0);
 }
-
-
-
-
 
 
 
@@ -185,31 +203,3 @@ static uint8_t bcd_to_binary(uint8_t value)
 	n =  value & (uint8_t)0x0F;
 	return (m+n);
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

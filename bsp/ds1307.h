@@ -75,4 +75,4 @@ void ds1307_get_current_time(RTC_time_t *);
 void ds1307_set_current_date(RTC_date_t *);
 void ds1307_get_current_date(RTC_date_t *);
 
-#endif
+#endif /* DS1307_H_ */
