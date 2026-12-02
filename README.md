@@ -59,4 +59,4 @@ Every peripheral driver—covering **GPIO, SPI, I2C, USART, and RCC**—along wi
 
 | STM32F407 + DS1307 RTC & 16x2 LCD | PulseView Logic Analyzer Capture |
 | :---: | :---: |
-| <img src="assets/rtc_lcd_output.jpg" width="380" alt="RTC LCD Output" /> | <img src="assets/pulseview_i2c.png" width="380" alt="I2C Protocol Capture" /> |
+| <img src="assets/rtc_lcd_output.jpg" width="380" alt="RTC LCD Output" /> | 
