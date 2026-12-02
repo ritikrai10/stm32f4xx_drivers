@@ -2,6 +2,7 @@
 
 This repository contains custom bare-metal peripheral drivers, Board Support Packages (BSP), and hardware-verified embedded C exercises developed for the **STM32F407G-DISC1 (Discovery)** board while completing *"Mastering Microcontroller and Embedded Driver Development (MCU1)"* on Udemy by **FastBit Embedded Brain Academy** (**Kiran Nayak**).
 
+
 **Completed:** December 2, 2026 | **Course Length:** 28.5 Total Hours | **IDE:** STM32CubeIDE
 
 - **Verified Certificate:** [View Udemy Certificate](https://ude.my/UC-94e9091d-adcb-4f63-b234-cddcf6b3c235) (`UC-94e9091d-adcb-4f63-b234-cddcf6b3c235`)
@@ -60,3 +61,11 @@ Every peripheral driver—covering **GPIO, SPI, I2C, USART, and RCC**—along wi
 | STM32F407 + DS1307 RTC & 16x2 LCD | PulseView Logic Analyzer Capture |
 | :---: | :---: |
 | <img src="assets/rtc_lcd_output.jpg" width="380" alt="RTC LCD Output" /> | 
+<img width="1470" height="956" alt="Screenshot 2026-09-25 at 12 50 32 PM" src="https://github.com/user-attachments/assets/c9a52702-b299-4b76-8ad4-e059c64178f5" />
+[FASTBIT_MCU1_CERTIFICATE.pdf](https://github.com/user-attachments/files/35755456/FASTBIT_MCU1_CERTIFICATE.pdf)
+<img width="1470" height="956" alt="Screenshot 2026-10-02 at 5 30 08 PM" src="https://github.com/user-attachments/assets/ff5cebe4-df83-4465-a9f0-2e9fc590640d" />
+<img width="1470" height="956" alt="USART_CKT" src="https://github.com/user-attachments/assets/3b36c318-434a-47fe-bd9a-783ef8580b13" />
+[FASTBIT_MCU1_CERTIFICATE.pdf](https://github.com/user-attachments/files/35755425/FASTBIT_MCU1_CERTIFICATE.pdf)
+<img width="313" height="288" alt="rtc_test" src="https://github.com/user-attachments/assets/d8becfb0-5bf0-4da3-8c0f-a08e3eb0e331" />
+<img width="1280" height="960" alt="stm32_arduino_comm" src="https://github.com/user-attachments/assets/fbb5cfe9-15de-4d0c-92ad-c574caa66a5b" />
+<img width="960" height="1280" alt="rtc_lcd_setup" src="https://github.com/user-attachments/assets/d482eb42-be10-4e04-9eb4-4d26f105434c" />
